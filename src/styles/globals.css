@@ -1,0 +1,794 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 12%;
+    --primary: 221 83% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 12%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 94%;
+    --accent-foreground: 0 0% 12%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 89%;
+    --input: 0 0% 86%;
+    --ring: 221 83% 53%;
+    --canvas: 0 0% 95.5%;
+    --canvas-dot: 0 0% 87%;
+    --radius: 0.125rem;
+    --sidebar: 0 0% 97%;
+  }
+
+  .dark {
+    --background: 0 0% 10%;
+    --foreground: 0 0% 96%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 96%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 96%;
+    --primary: 213 94% 68%;
+    --primary-foreground: 0 0% 10%;
+    --secondary: 0 0% 17%;
+    --secondary-foreground: 0 0% 96%;
+    --muted: 0 0% 16%;
+    --muted-foreground: 0 0% 64%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 96%;
+    --destructive: 0 65% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 22%;
+    --input: 0 0% 26%;
+    --ring: 213 94% 68%;
+    --canvas: 0 0% 9%;
+    --canvas-dot: 0 0% 24%;
+    --sidebar: 0 0% 11%;
+  }
+
+  [data-accent="blue"] {
+    --primary: 214 88% 56%;
+    --ring: 214 88% 56%;
+  }
+  .dark[data-accent="blue"] {
+    --primary: 213 94% 68%;
+    --ring: 213 94% 68%;
+  }
+  [data-accent="emerald"] {
+    --primary: 158 68% 38%;
+    --ring: 158 68% 38%;
+  }
+  .dark[data-accent="emerald"] {
+    --primary: 158 62% 48%;
+    --ring: 158 62% 48%;
+  }
+  [data-accent="rose"] {
+    --primary: 346 78% 55%;
+    --ring: 346 78% 55%;
+  }
+  .dark[data-accent="rose"] {
+    --primary: 346 82% 66%;
+    --ring: 346 82% 66%;
+  }
+  [data-accent="amber"] {
+    --primary: 32 92% 45%;
+    --ring: 32 92% 45%;
+  }
+  .dark[data-accent="amber"] {
+    --primary: 36 94% 58%;
+    --ring: 36 94% 58%;
+  }
+  [data-accent="slate"] {
+    --primary: 220 14% 32%;
+    --ring: 220 14% 32%;
+  }
+  .dark[data-accent="slate"] {
+    --primary: 220 12% 76%;
+    --ring: 220 12% 76%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv11", "ss01";
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.24);
+  }
+}
+
+@layer components {
+  .canvas-surface {
+    background-color: hsl(var(--canvas));
+    background-image: radial-gradient(hsl(var(--canvas-dot)) 1px, transparent 1px);
+    background-repeat: repeat;
+  }
+  .canvas-surface-grid {
+    background-color: hsl(var(--canvas));
+    background-image: linear-gradient(to right, hsl(var(--canvas-dot) / 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--canvas-dot) / 0.55) 1px, transparent 1px);
+    background-repeat: repeat;
+  }
+  .canvas-surface-plain {
+    background-color: hsl(var(--canvas));
+  }
+
+  .node-shell {
+    @apply rounded-xl border bg-card text-card-foreground shadow-node;
+  }
+
+  .glass-panel {
+    background: hsl(var(--popover) / 0.86);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+  }
+
+  .hairline {
+    box-shadow: inset 0 0 0 1px hsl(var(--border));
+  }
+
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.32) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: hsl(var(--muted-foreground) / 0.28);
+    border-radius: 999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  .text-balance {
+    text-wrap: balance;
+  }
+  .no-select {
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+/* Markdown */
+.markdown {
+  @apply text-[13.5px] leading-relaxed;
+}
+.markdown > * + * {
+  margin-top: 0.55em;
+}
+.markdown h1 {
+  @apply text-lg font-semibold tracking-tight;
+}
+.markdown h2 {
+  @apply text-base font-semibold tracking-tight;
+}
+.markdown h3 {
+  @apply text-sm font-semibold uppercase tracking-wide text-muted-foreground;
+}
+.markdown ul {
+  @apply list-disc pl-5;
+}
+.markdown ol {
+  @apply list-decimal pl-5;
+}
+.markdown li + li {
+  margin-top: 0.15em;
+}
+.markdown a {
+  @apply text-primary underline decoration-primary/40 underline-offset-2;
+}
+.markdown code {
+  @apply rounded bg-muted px-1 py-0.5 font-mono text-[11.5px];
+}
+.markdown pre {
+  @apply overflow-auto rounded-lg bg-muted p-2.5 font-mono text-[11.5px];
+}
+.markdown pre code {
+  @apply bg-transparent p-0;
+}
+.markdown blockquote {
+  @apply border-l-2 border-primary/40 pl-3 text-muted-foreground;
+}
+.markdown table {
+  @apply w-full border-collapse text-xs;
+}
+.markdown th,
+.markdown td {
+  @apply border border-border px-2 py-1 text-left;
+}
+.markdown img {
+  @apply max-w-full rounded-lg;
+}
+.markdown hr {
+  @apply my-3 border-border;
+}
+.markdown input[type="checkbox"] {
+  @apply mr-1.5 align-middle accent-primary;
+}
+
+/* ---------------------------------------------------------------------------
+   Editor de notas com live preview (CodeMirror): a marcação markdown só
+   aparece na linha ativa; as demais linhas são exibidas já formatadas.
+--------------------------------------------------------------------------- */
+.note-live-editor .cm-editor {
+  height: 100%;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--note-editor-size, 13.5px);
+  line-height: 1.72;
+}
+.note-live-editor .cm-editor.cm-focused {
+  outline: none;
+}
+.note-live-editor .cm-scroller {
+  scrollbar-width: thin;
+  padding-bottom: 0;
+}
+.note-live-editor .cm-content {
+  padding-bottom: 3.4rem;
+}
+.note-live-editor .cm-line {
+  padding-left: 2px;
+  padding-right: 2px;
+}
+.note-live-editor .cm-md-strong {
+  font-weight: 700;
+}
+.note-live-editor .cm-md-emphasis {
+  font-style: italic;
+}
+.note-live-editor .cm-md-strike {
+  text-decoration: line-through;
+}
+.note-live-editor .cm-md-underline {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.note-live-editor .cm-md-code {
+  border-radius: 2px;
+  background-color: hsl(var(--muted-foreground) / 0.14);
+  padding: 0 0.25em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+.note-live-editor .cm-md-link {
+  color: hsl(var(--primary));
+  text-decoration: underline;
+  text-decoration-color: hsl(var(--primary) / 0.4);
+  text-underline-offset: 2px;
+}
+.note-live-editor .cm-md-sup {
+  font-size: 0.72em;
+  vertical-align: super;
+  line-height: 0;
+}
+.note-live-editor .cm-md-sub {
+  font-size: 0.72em;
+  vertical-align: sub;
+  line-height: 0;
+}
+.note-live-editor .cm-md-heading {
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.note-live-editor .cm-md-h1 {
+  font-size: 1.55em;
+  line-height: 1.35;
+  padding-top: 0.15em;
+  padding-bottom: 0.15em;
+}
+.note-live-editor .cm-md-h2 {
+  font-size: 1.32em;
+  line-height: 1.4;
+}
+.note-live-editor .cm-md-h3 {
+  font-size: 1.16em;
+}
+.note-live-editor .cm-md-h4,
+.note-live-editor .cm-md-h5,
+.note-live-editor .cm-md-h6 {
+  font-size: 1.04em;
+}
+.note-live-editor .cm-md-quote {
+  border-left: 2px solid hsl(var(--primary) / 0.45);
+  padding-left: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+.note-live-editor .cm-md-codeblock {
+  background-color: var(--code-bg);
+  color: var(--code-fg);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+.note-live-editor .cm-md-table {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92em;
+}
+.note-live-editor .cm-md-bullet {
+  display: inline-block;
+  width: 1.1em;
+  color: hsl(var(--primary));
+  text-align: center;
+}
+.note-live-editor .cm-md-checkbox {
+  width: 0.95em;
+  height: 0.95em;
+  margin-right: 0.4em;
+  vertical-align: -0.08em;
+  accent-color: hsl(var(--primary));
+  cursor: pointer;
+}
+.note-live-editor .cm-md-hr-widget {
+  display: inline-block;
+  width: 100%;
+  height: 0;
+  border-top: 1px solid hsl(var(--border));
+  vertical-align: middle;
+}
+.note-live-editor .cm-md-hr-widget::after {
+  content: "";
+}
+.note-live-editor .cm-md-task {
+  margin-top: 0.05em;
+}
+.note-live-editor .cm-placeholder {
+  font-style: italic;
+}
+.note-live-editor .cm-scroller::-webkit-scrollbar {
+  width: 8px;
+}
+.note-live-editor .cm-scroller::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background-color: hsl(var(--muted-foreground) / 0.28);
+}
+
+/* Excalidraw host */
+.excalidraw-host {
+  height: 100%;
+  width: 100%;
+}
+.excalidraw-host .excalidraw {
+  --color-primary: hsl(var(--primary));
+  --color-primary-darker: hsl(var(--primary) / 0.85);
+  --color-primary-light: hsl(var(--primary) / 0.18);
+  --color-surface-lowest: hsl(var(--card));
+  --color-surface-low: hsl(var(--muted));
+  --color-surface-mid: hsl(var(--secondary));
+  --color-surface-high: hsl(var(--accent));
+  --color-border: hsl(var(--border));
+  --color-text-primary: hsl(var(--foreground));
+  --color-text-secondary: hsl(var(--muted-foreground));
+  border-radius: var(--radius);
+}
+.excalidraw-host .excalidraw .App-bottom-bar {
+  border-radius: 12px;
+}
+
+/* Tauri window drag strip */
+.window-drag {
+  height: 6px;
+  width: 100%;
+  -webkit-app-region: drag;
+}
+
+/* Cores dos elementos (claro/escuro) */
+.node-color-none {
+  --node-bg: hsl(var(--card));
+  --node-ink: hsl(var(--card-foreground));
+  --node-border: hsl(var(--border));
+  --node-accent: transparent;
+  --node-tint: rgba(15, 23, 42, 0.03);
+  --node-tint-strong: rgba(15, 23, 42, 0.06);
+}
+.node-color-amber {
+  --node-bg: #fdf0b8;
+  --node-ink: #3b2f0b;
+  --node-border: #eeda9f;
+  --node-accent: #d99e1b;
+  --node-tint: rgba(217, 158, 27, 0.1);
+  --node-tint-strong: rgba(217, 158, 27, 0.18);
+}
+.node-color-rose {
+  --node-bg: #fbdfe5;
+  --node-ink: #481d29;
+  --node-border: #f0c6d1;
+  --node-accent: #e0648a;
+  --node-tint: rgba(224, 100, 138, 0.1);
+  --node-tint-strong: rgba(224, 100, 138, 0.18);
+}
+.node-color-sky {
+  --node-bg: #d9ecfb;
+  --node-ink: #102f45;
+  --node-border: #bcdcf2;
+  --node-accent: #3d8fd6;
+  --node-tint: rgba(61, 143, 214, 0.1);
+  --node-tint-strong: rgba(61, 143, 214, 0.18);
+}
+.node-color-mint {
+  --node-bg: #d9f2e4;
+  --node-ink: #12382a;
+  --node-border: #b8e3d0;
+  --node-accent: #2f9e74;
+  --node-tint: rgba(47, 158, 116, 0.1);
+  --node-tint-strong: rgba(47, 158, 116, 0.18);
+}
+.node-color-lilac {
+  --node-bg: #e8e0fb;
+  --node-ink: #2c2350;
+  --node-border: #d3c6f3;
+  --node-accent: #8a63e8;
+  --node-tint: rgba(138, 99, 232, 0.1);
+  --node-tint-strong: rgba(138, 99, 232, 0.18);
+}
+.node-color-sand {
+  --node-bg: #f6e6d4;
+  --node-ink: #432f1b;
+  --node-border: #e8d1b7;
+  --node-accent: #b98145;
+  --node-tint: rgba(185, 129, 69, 0.1);
+  --node-tint-strong: rgba(185, 129, 69, 0.18);
+}
+.node-color-slate {
+  --node-bg: #e3e6ec;
+  --node-ink: #212734;
+  --node-border: #ccd2dc;
+  --node-accent: #6b7280;
+  --node-tint: rgba(107, 114, 128, 0.1);
+  --node-tint-strong: rgba(107, 114, 128, 0.18);
+}
+.dark .node-color-none {
+  --node-bg: hsl(var(--card));
+  --node-ink: hsl(var(--card-foreground));
+  --node-border: hsl(var(--border));
+  --node-accent: transparent;
+  --node-tint: rgba(255, 255, 255, 0.03);
+  --node-tint-strong: rgba(255, 255, 255, 0.06);
+}
+.dark .node-color-amber {
+  --node-bg: #70531a;
+  --node-ink: #fae9c6;
+  --node-border: #9d7525;
+  --node-accent: #f7b83b;
+  --node-tint: rgba(247, 184, 59, 0.13);
+  --node-tint-strong: rgba(247, 184, 59, 0.22);
+}
+.dark .node-color-rose {
+  --node-bg: #752940;
+  --node-ink: #fad6e1;
+  --node-border: #9f3857;
+  --node-accent: #ef6c93;
+  --node-tint: rgba(239, 108, 147, 0.13);
+  --node-tint-strong: rgba(239, 108, 147, 0.22);
+}
+.dark .node-color-sky {
+  --node-bg: #1f4e6b;
+  --node-ink: #d0ebfb;
+  --node-border: #2c6d96;
+  --node-accent: #55b8f6;
+  --node-tint: rgba(85, 184, 246, 0.13);
+  --node-tint-strong: rgba(85, 184, 246, 0.22);
+}
+.dark .node-color-mint {
+  --node-bg: #205542;
+  --node-ink: #cdf4e6;
+  --node-border: #307e61;
+  --node-accent: #35d49a;
+  --node-tint: rgba(53, 212, 154, 0.13);
+  --node-tint-strong: rgba(53, 212, 154, 0.22);
+}
+.dark .node-color-lilac {
+  --node-bg: #4b3177;
+  --node-ink: #e7dbfa;
+  --node-border: #64419f;
+  --node-accent: #a87ef1;
+  --node-tint: rgba(168, 126, 241, 0.13);
+  --node-tint-strong: rgba(168, 126, 241, 0.22);
+}
+.dark .node-color-sand {
+  --node-bg: #664224;
+  --node-ink: #f5e1d1;
+  --node-border: #8f5c32;
+  --node-accent: #f0964c;
+  --node-tint: rgba(240, 150, 76, 0.13);
+  --node-tint-strong: rgba(240, 150, 76, 0.22);
+}
+.dark .node-color-slate {
+  --node-bg: #364054;
+  --node-ink: #e3e8f2;
+  --node-border: #4c5b76;
+  --node-accent: #99a7c2;
+  --node-tint: rgba(153, 167, 194, 0.13);
+  --node-tint-strong: rgba(153, 167, 194, 0.22);
+}
+
+.node-surface {
+  background-color: var(--node-bg);
+  color: var(--node-ink);
+  border-color: var(--node-border);
+  /* Faixa de cor no topo: mantém a cor legível mesmo nos tons escuros. */
+  box-shadow: inset 0 3px 0 0 var(--node-accent);
+}
+/* Coluna: superfície tingida com a cor do elemento, mantendo os filhos destacados. */
+.node-column {
+  background-color: var(--node-tint);
+  border-color: var(--node-border);
+  color: var(--node-ink);
+}
+.node-column-bar {
+  background-color: var(--node-tint-strong);
+  border-color: var(--node-border);
+}
+/* Painel colorido: coluna com fundo sólido escolhido pelo usuário. */
+.node-panel {
+  box-shadow: inset 0 3px 0 0 rgb(255 255 255 / 0.08);
+}
+.node-panel .text-muted-foreground {
+  color: currentColor;
+  opacity: 0.72;
+}
+/* Texto avulso: sem cartão, com realce sutil de área editável. */
+.node-text {
+  color: var(--node-ink);
+}
+.node-text:hover {
+  background-color: var(--node-tint);
+}
+.node-text:focus-within {
+  background-color: var(--node-tint-strong);
+}
+
+/* Arraste de elementos para outro quadro (canvas ou árvore lateral). */
+.node-dragging {
+  opacity: 0.92;
+  transform: scale(1.015);
+  filter: drop-shadow(0 16px 28px rgb(0 0 0 / 0.24));
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+@keyframes node-drop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes node-drop-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes node-drop-flash {
+  0% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.animate-drop-pop {
+  animation: node-drop-pop 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.node-drop-flash {
+  animation: node-drop-flash 560ms ease-out forwards;
+}
+.node-input {
+  background: transparent;
+  color: inherit;
+  outline: none;
+  width: 100%;
+}
+.node-input::placeholder {
+  color: currentColor;
+  opacity: 0.45;
+}
+.node-muted {
+  color: var(--node-ink);
+  opacity: 0.62;
+}
+
+[data-animations="off"] *,
+[data-animations="off"] *::before,
+[data-animations="off"] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+
+[data-density="compact"] .density-row {
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+}
+
+/* Área segura para arrastar elementos */
+.node-drag-surface {
+  cursor: grab;
+}
+.node-drag-surface:active {
+  cursor: grabbing;
+}
+.canvas-grab {
+  cursor: grab;
+}
+.canvas-grabbing {
+  cursor: grabbing;
+}
+.canvas-pan-mode #canvas-export-surface,
+.canvas-pan-mode #canvas-export-surface * {
+  cursor: grab !important;
+}
+.canvas-panning #canvas-export-surface,
+.canvas-panning #canvas-export-surface * {
+  cursor: grabbing !important;
+}
+
+.presentation-readonly,
+.presentation-readonly * {
+  pointer-events: none !important;
+}
+
+.resize-handle {
+  opacity: 0;
+  transition: opacity 0.12s ease;
+}
+.node-selected .resize-handle,
+.node-frame:hover .resize-handle {
+  opacity: 1;
+}
+
+/* Cantos retos no estilo Milanote: superfícies e controles quadrados. */
+[class*="rounded-"]:not(.rounded-full):not(.rounded-none) {
+  border-radius: 2px !important;
+}
+.rounded {
+  border-radius: 2px !important;
+}
+[data-sonner-toast] {
+  border-radius: 2px !important;
+}
+
+/* Superfícies de cartão mais planas (a sombra é controlada pelo canvas) */
+.node-surface {
+  border-radius: 2px;
+}
+
+/* ---------------------------------------------------------------------------
+   Realce de código (highlight.js) — paleta própria, legível nos dois temas
+--------------------------------------------------------------------------- */
+:root {
+  --code-bg: #f6f8fa;
+  --code-fg: #1f2328;
+  --code-border: #d8dee6;
+  --code-keyword: #cf222e;
+  --code-string: #0a3069;
+  --code-number: #0550ae;
+  --code-comment: #6e7781;
+  --code-title: #8250df;
+  --code-built: #953800;
+  --code-type: #116329;
+  --code-attr: #0550ae;
+  --code-meta: #6e7781;
+}
+.dark {
+  --code-bg: #0d1117;
+  --code-fg: #e6edf3;
+  --code-border: #30363d;
+  --code-keyword: #ff7b72;
+  --code-string: #a5d6ff;
+  --code-number: #79c0ff;
+  --code-comment: #8b949e;
+  --code-title: #d2a8ff;
+  --code-built: #ffa657;
+  --code-type: #7ee787;
+  --code-attr: #79c0ff;
+  --code-meta: #8b949e;
+}
+
+.code-node {
+  background-color: var(--code-bg);
+  color: var(--code-fg);
+  box-shadow: inset 0 3px 0 0 var(--node-accent);
+}
+
+.markdown pre {
+  background-color: var(--code-bg);
+  color: var(--code-fg);
+  border: 1px solid var(--code-border);
+}
+
+.hljs {
+  color: var(--code-fg);
+  background: transparent;
+}
+.hljs-comment,
+.hljs-quote {
+  color: var(--code-comment);
+  font-style: italic;
+}
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-template-tag,
+.hljs-meta .hljs-keyword {
+  color: var(--code-keyword);
+}
+.hljs-string,
+.hljs-regexp,
+.hljs-char.escape_ {
+  color: var(--code-string);
+}
+.hljs-number,
+.hljs-symbol,
+.hljs-bullet,
+.hljs-link {
+  color: var(--code-number);
+}
+.hljs-title,
+.hljs-title.function_,
+.hljs-title.class_,
+.hljs-section {
+  color: var(--code-title);
+}
+.hljs-built_in,
+.hljs-literal {
+  color: var(--code-built);
+}
+.hljs-type,
+.hljs-params,
+.hljs-class .hljs-title {
+  color: var(--code-type);
+}
+.hljs-attr,
+.hljs-attribute,
+.hljs-property,
+.hljs-variable.language_ {
+  color: var(--code-attr);
+}
+.hljs-meta {
+  color: var(--code-meta);
+}
+.hljs-emphasis {
+  font-style: italic;
+}
+.hljs-strong {
+  font-weight: 700;
+}
