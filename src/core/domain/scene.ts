@@ -167,6 +167,7 @@ export function duplicateNode(page: Page, id: string): string | null {
     const source = page.nodes[sourceId];
     if (!source) return null;
     const children = source.children.map((childId) => cloneTree(childId)).filter(Boolean) as string[];
+    const isInstance = source.type === "instance";
     const clone: SceneNode = {
       ...source,
       id: uid(source.type),
@@ -185,7 +186,14 @@ export function duplicateNode(page: Page, id: string): string | null {
         : undefined,
       interactions: [],
       isComponent: false,
-      overrides: undefined,
+      componentId: isInstance ? source.componentId : undefined,
+      componentName: isInstance ? source.componentName : undefined,
+      overrides:
+        isInstance && source.overrides
+          ? Object.fromEntries(
+              Object.entries(source.overrides).map(([key, value]) => [key, { ...value }]),
+            )
+          : undefined,
     };
     map.set(sourceId, clone.id);
     page.nodes[clone.id] = clone;

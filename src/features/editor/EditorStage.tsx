@@ -936,7 +936,7 @@ export function EditorStage() {
         bounds={selectionScreen}
         rotation={0}
         zoom={viewport.zoom}
-        showHandles={Boolean(single) && !single?.locked}
+        showHandles={Boolean(single) && !single?.locked && single?.rotation === 0}
         showRotate={Boolean(single) && !single?.locked}
         label={single?.name}
         hovered={hoverScreen}
