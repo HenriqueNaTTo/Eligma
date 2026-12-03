@@ -1007,7 +1007,7 @@ export function EditorStage() {
         <button
           type="button"
           className="grid h-7 w-7 place-items-center text-muted-foreground hover:bg-accent hover:text-foreground"
-          onClick={() => zoomAt(viewport.zoom / 1.25)}
+          onClick={() => zoomAt(viewport.zoom / 1.25, { x: size.width / 2, y: size.height / 2 })}
           aria-label="Diminuir zoom"
         >
           <Minus className="h-3.5 w-3.5" />
@@ -1023,7 +1023,7 @@ export function EditorStage() {
         <button
           type="button"
           className="grid h-7 w-7 place-items-center text-muted-foreground hover:bg-accent hover:text-foreground"
-          onClick={() => zoomAt(viewport.zoom * 1.25)}
+          onClick={() => zoomAt(viewport.zoom * 1.25, { x: size.width / 2, y: size.height / 2 })}
           aria-label="Aumentar zoom"
         >
           <Plus className="h-3.5 w-3.5" />

@@ -1,4 +1,5 @@
 import type { EligmaDocument, SceneNode } from "@/core/domain/types";
+import { worldBounds, type Rect } from "@/core/domain/geometry";
 
 export interface AtlasSlice {
   name: string;
@@ -27,18 +28,24 @@ function findFrame(doc: EligmaDocument, frameId: string): SceneNode | null {
   return null;
 }
 
-function collect(doc: EligmaDocument, nodes: Record<string, SceneNode>, id: string, frame: SceneNode, out: AtlasSlice[]): void {
+function collect(
+  nodes: Record<string, SceneNode>,
+  id: string,
+  frameId: string,
+  frameBounds: Rect,
+  out: AtlasSlice[],
+): void {
   const node = nodes[id];
   if (!node || !node.visible) return;
-  const inside = node.id !== frame.id;
-  if (inside && (node.type === "rect" || node.type === "image" || node.type === "ellipse" || node.type === "text")) {
-    const width = Math.max(1, Math.round(node.width));
-    const height = Math.max(1, Math.round(node.height));
+  if (node.id !== frameId && (node.type === "rect" || node.type === "image" || node.type === "ellipse" || node.type === "text")) {
+    const bounds = worldBounds(nodes, node);
+    const width = Math.max(1, Math.round(bounds.width));
+    const height = Math.max(1, Math.round(bounds.height));
     const hasRadius = node.radius.some((value) => value > 0);
     out.push({
       name: node.name,
-      x: Math.round(node.x),
-      y: Math.round(node.y),
+      x: Math.round(bounds.x - frameBounds.x),
+      y: Math.round(bounds.y - frameBounds.y),
       width,
       height,
       nineSlice: {
@@ -51,7 +58,7 @@ function collect(doc: EligmaDocument, nodes: Record<string, SceneNode>, id: stri
       type: node.type,
     });
   }
-  for (const childId of node.children) collect(doc, nodes, childId, frame, out);
+  for (const childId of node.children) collect(nodes, childId, frameId, frameBounds, out);
 }
 
 export function frameToAtlas(doc: EligmaDocument, frameId: string): AtlasJson {
@@ -60,7 +67,7 @@ export function frameToAtlas(doc: EligmaDocument, frameId: string): AtlasJson {
   const page = doc.pages.find((item) => item.nodes[frameId]);
   if (!page) throw new Error("Página não encontrada");
   const sprites: AtlasSlice[] = [];
-  collect(doc, page.nodes, frameId, frame, sprites);
+  collect(page.nodes, frameId, frameId, worldBounds(page.nodes, frame), sprites);
   return {
     generator: "Eligma",
     version: 1,

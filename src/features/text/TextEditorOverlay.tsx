@@ -81,6 +81,7 @@ export function TextEditorOverlay({
           textAlign: text.align,
           overflow: "hidden",
           whiteSpace: "pre-wrap",
+          userSelect: "text",
         }}
       />
     </div>
