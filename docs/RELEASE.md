@@ -33,7 +33,7 @@ O `scripts/release.mjs`:
 4. chama `set-version.mjs` (package.json, `tauri.conf.json`, `Cargo.toml`, `Cargo.lock`, `APP_VERSION` do site);
 5. cria commit `chore(release): vX.Y.Z`, tag `vX.Y.Z` e faz push com `--follow-tags`.
 
-O workflow de release do GitHub (quando configurado) usa a tag para gerar os instaladores. O instalador local é:
+O workflow `.github/workflows/release.yml` é disparado pela tag `v*` e gera um release draft com o instalador NSIS no Windows. Revise o draft, publique-o e só então os links `releases/latest` do site passam a apontar para essa versão. O instalador local é:
 
 ```bash
 npm run tauri build -- --bundles nsis
