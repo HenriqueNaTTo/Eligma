@@ -17,6 +17,18 @@
     <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>Eligma — interfaces para jogos e web</title>
+    <script>
+      // Aplica o tema salvo antes do primeiro paint para evitar o flash de cor.
+      (function () {
+        try {
+          if (localStorage.getItem("eligma:theme") === "light") {
+            document.documentElement.classList.remove("dark");
+          }
+        } catch (error) {
+          /* localStorage bloqueado */
+        }
+      })();
+    </script>
   </head>
   <body class="bg-background text-foreground antialiased">
     <div id="landing-root"></div>

@@ -201,11 +201,28 @@ body::-webkit-scrollbar-track {
 }
 
 .landing-cta {
+  position: relative;
+  overflow: hidden;
   transition:
     transform 0.18s ease,
     box-shadow 0.18s ease,
     background-color 0.18s ease,
     color 0.18s ease;
+}
+
+/* Brilho que atravessa o botão no hover. */
+.landing-cta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 32%, hsl(0 0% 100% / 0.22) 50%, transparent 68%);
+  transform: translateX(-130%);
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.landing-cta:hover::after {
+  transform: translateX(130%);
 }
 
 .landing-cta:hover {
@@ -308,6 +325,242 @@ body::-webkit-scrollbar-track {
 
 .landing-preview-pop[data-placement="top"] {
   transform-origin: center bottom;
+}
+
+/* ---------------------------------------------------------------------------
+   Navegação central, menu mobile e seletor de idioma
+--------------------------------------------------------------------------- */
+.landing-new-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-left: 4px;
+  vertical-align: 1px;
+  border-radius: 999px;
+  background-color: hsl(var(--primary));
+  animation: landing-dot-pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes landing-dot-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes landing-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.landing-menu-pop {
+  transform-origin: top right;
+  animation: landing-menu-in 0.16s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes landing-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.landing-mobile-panel {
+  animation: landing-panel-in 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---------------------------------------------------------------------------
+   Chips, campos de formulário e avisos
+--------------------------------------------------------------------------- */
+.landing-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1px solid hsl(var(--border));
+  padding: 0.15rem 0.4rem;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+  background-color: hsl(var(--background));
+}
+
+.landing-chip-green {
+  border-color: rgb(34 197 94 / 0.35);
+  background-color: rgb(34 197 94 / 0.12);
+  color: #15803d;
+}
+
+.dark .landing-chip-green {
+  color: #86efac;
+}
+
+.landing-chip-amber {
+  border-color: rgb(245 158 11 / 0.35);
+  background-color: rgb(245 158 11 / 0.12);
+  color: #b45309;
+}
+
+.dark .landing-chip-amber {
+  color: #fcd34d;
+}
+
+.landing-chip-outline {
+  background-color: transparent;
+}
+
+.landing-field-label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: hsl(var(--muted-foreground));
+}
+
+.landing-field {
+  width: 100%;
+  border: 1px solid hsl(var(--border));
+  background-color: hsl(var(--background));
+  padding: 0.5rem 0.625rem;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: hsl(var(--foreground));
+  outline: none;
+  transition:
+    border-color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.landing-field::placeholder {
+  color: hsl(var(--muted-foreground));
+}
+
+.landing-field:focus {
+  border-color: hsl(var(--primary) / 0.55);
+  box-shadow: 0 0 0 2px hsl(var(--primary) / 0.12);
+}
+
+textarea.landing-field {
+  min-height: 9.5rem;
+  resize: vertical;
+}
+
+/* ---------------------------------------------------------------------------
+   Hero: brilho que segue o ponteiro e gradiente em movimento
+--------------------------------------------------------------------------- */
+.landing-hero-spot {
+  background: radial-gradient(
+    260px circle at var(--spot-x, 50%) var(--spot-y, 40%),
+    hsl(var(--primary) / 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.landing-canvas:hover .landing-hero-spot {
+  opacity: 1;
+}
+
+.landing-gradient-text {
+  background-size: 200% 100%;
+  animation: landing-gradient 9s ease-in-out infinite;
+}
+
+@keyframes landing-gradient {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.landing-stat-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cards de recurso: ícone e superfície reagem ao hover. */
+.landing-feature {
+  transition:
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+.landing-feature:hover {
+  background-color: hsl(var(--card));
+  box-shadow: inset 0 0 0 1px hsl(var(--primary) / 0.18);
+}
+
+.landing-feature-icon {
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-feature:hover .landing-feature-icon {
+  transform: translateY(-1px) scale(1.06) rotate(-4deg);
+}
+
+/* ---------------------------------------------------------------------------
+   Linha do tempo do changelog
+--------------------------------------------------------------------------- */
+.landing-timeline {
+  position: relative;
+  padding-left: 1.75rem;
+}
+
+.landing-timeline::before {
+  content: "";
+  position: absolute;
+  left: 0.4rem;
+  top: 0.6rem;
+  bottom: 0.6rem;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    hsl(var(--primary) / 0.5),
+    hsl(var(--border)) 45%,
+    transparent
+  );
+}
+
+.landing-timeline-dot {
+  position: absolute;
+  left: -1.62rem;
+  top: 1.15rem;
+  width: 9px;
+  height: 9px;
+  border: 1px solid hsl(var(--border));
+  border-radius: 999px;
+  background-color: hsl(var(--background));
+  transition:
+    box-shadow 0.3s ease,
+    background-color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.landing-timeline-dot[data-active="true"] {
+  border-color: hsl(var(--primary));
+  background-color: hsl(var(--primary));
+  box-shadow: 0 0 0 3px hsl(var(--primary) / 0.16);
 }
 
 @media (prefers-reduced-motion: reduce) {

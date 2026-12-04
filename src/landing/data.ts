@@ -1,15 +1,21 @@
 import type { LucideIcon } from "lucide-react";
 import {
   Component,
+  Compass,
   Download,
+  FileText,
   Frame,
   Gamepad2,
+  Keyboard,
+  Laptop,
   Layers,
   LayoutTemplate,
+  Monitor,
   MonitorSmartphone,
   MousePointerClick,
   Palette,
   Smartphone,
+  Terminal,
   WifiOff,
 } from "lucide-react";
 
@@ -77,9 +83,9 @@ export interface PlatformMeta {
 }
 
 export const PLATFORMS: PlatformMeta[] = [
-  { id: "windows", formats: [".exe", ".msi"], icon: MonitorSmartphone },
-  { id: "linux", formats: [".AppImage", ".deb"], icon: MonitorSmartphone },
-  { id: "macos", formats: [".dmg"], icon: MonitorSmartphone },
+  { id: "windows", formats: [".exe", ".msi"], icon: Monitor },
+  { id: "linux", formats: [".AppImage", ".deb"], icon: Terminal },
+  { id: "macos", formats: [".dmg"], icon: Laptop },
 ];
 
 export const STATS: { value: string; suffix?: string }[] = [
@@ -88,3 +94,22 @@ export const STATS: { value: string; suffix?: string }[] = [
   { value: "0", suffix: "contas" },
   { value: "100", suffix: "% offline" },
 ];
+
+export interface DocMeta {
+  icon: LucideIcon;
+  accent: string;
+  file: string;
+}
+
+/** Ícone, cor e caminho de arquivo exibidos nos cards da documentação. */
+export const DOC_META: Record<string, DocMeta> = {
+  "primeiros-passos": { icon: Compass, accent: "#3b82f6", file: "docs/GETTING-STARTED.md" },
+  "frames-auto-layout": { icon: Layers, accent: "#22c55e", file: "docs/FRAMES-AND-AUTOLAYOUT.md" },
+  "componentes-tokens": { icon: Component, accent: "#a855f7", file: "docs/COMPONENTS-AND-TOKENS.md" },
+  exportacao: { icon: Download, accent: "#f472b6", file: "docs/EXPORT.md" },
+  atalhos: { icon: Keyboard, accent: "#f59e0b", file: "docs/SHORTCUTS.md" },
+};
+
+export function docMeta(id: string): DocMeta {
+  return DOC_META[id] ?? { icon: FileText, accent: "#94a3b8", file: `docs/${id.toUpperCase()}.md` };
+}

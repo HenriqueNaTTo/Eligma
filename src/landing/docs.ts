@@ -323,10 +323,24 @@ export interface UpdateEntry {
   date: string;
   title: string;
   notes: string[];
+  status?: "released" | "next";
 }
 
 const UPDATES_BY_LOCALE: Record<Locale, UpdateEntry[]> = {
   pt: [
+    {
+      version: "0.2.0",
+      date: "2026-12-03",
+      title: "Próximo release em preparação",
+      status: "next",
+      notes: [
+        "Nova aba de atualizações no site, com histórico e roadmap.",
+        "Cabeçalho centralizado, menu mobile e seletor de idioma redesenhado.",
+        "Documentação em cards com filtro, downloads com metadados de cada versão e contato que monta a issue no GitHub.",
+        "Animações de entrada, revelação no scroll e suporte a prefers-reduced-motion.",
+        "Textos do site traduzidos por completo em PT, EN, ES e ZH.",
+      ],
+    },
     {
       version: "0.1.0",
       date: "2026-12-03",
@@ -342,6 +356,19 @@ const UPDATES_BY_LOCALE: Record<Locale, UpdateEntry[]> = {
   ],
   en: [
     {
+      version: "0.2.0",
+      date: "2026-12-03",
+      title: "Next release in the making",
+      status: "next",
+      notes: [
+        "New updates tab on the website, with history and roadmap.",
+        "Centered header, mobile menu and redesigned language picker.",
+        "Docs as cards with filtering, downloads with per-version metadata and a contact form that builds the GitHub issue.",
+        "Entrance animations, scroll reveal and prefers-reduced-motion support.",
+        "Website copy fully translated across PT, EN, ES and ZH.",
+      ],
+    },
+    {
       version: "0.1.0",
       date: "2026-12-03",
       title: "First public version",
@@ -356,6 +383,19 @@ const UPDATES_BY_LOCALE: Record<Locale, UpdateEntry[]> = {
   ],
   es: [
     {
+      version: "0.2.0",
+      date: "2026-12-03",
+      title: "Próximo release en preparación",
+      status: "next",
+      notes: [
+        "Nueva pestaña de novedades en el sitio, con historial y roadmap.",
+        "Cabecera centrada, menú móvil y selector de idioma rediseñado.",
+        "Documentación en tarjetas con filtro, descargas con metadatos de cada versión y contacto que arma el issue en GitHub.",
+        "Animaciones de entrada, revelado al hacer scroll y soporte de prefers-reduced-motion.",
+        "Textos del sitio traducidos por completo en PT, EN, ES y ZH.",
+      ],
+    },
+    {
       version: "0.1.0",
       date: "2026-12-03",
       title: "Primera versión pública",
@@ -369,6 +409,19 @@ const UPDATES_BY_LOCALE: Record<Locale, UpdateEntry[]> = {
     },
   ],
   zh: [
+    {
+      version: "0.2.0",
+      date: "2026-12-03",
+      title: "下一个版本准备中",
+      status: "next",
+      notes: [
+        "网站新增更新标签页，包含历史记录与路线图。",
+        "居中导航、移动端菜单和重新设计的语言选择器。",
+        "文档改为可筛选的卡片，下载页显示每个版本的元数据，联系页可直接生成 GitHub issue。",
+        "入场动画、滚动显示动画，并支持 prefers-reduced-motion。",
+        "网站文案已完整翻译为 PT、EN、ES 和 ZH。",
+      ],
+    },
     {
       version: "0.1.0",
       date: "2026-12-03",

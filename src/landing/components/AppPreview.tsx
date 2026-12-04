@@ -11,9 +11,13 @@ export interface PreviewLabels {
   canvas: string;
   inspector: string;
   export: string;
+  layerNames: string[];
+  webNav: string[];
+  webTitle: string;
+  webSubtitle: string;
+  webCta: string;
+  webSecondary: string;
 }
-
-const LAYERS = ["HUD", "Barra superior", "Vida", "Minimapa", "Hotbar", "Botão"];
 
 export function AppPreview({ variant, labels }: { variant: PreviewVariant; labels: PreviewLabels }) {
   return (
@@ -31,7 +35,7 @@ export function AppPreview({ variant, labels }: { variant: PreviewVariant; label
             {labels.layers}
           </div>
           <div className="space-y-0.5 p-1">
-            {LAYERS.map((layer, index) => (
+            {labels.layerNames.map((layer, index) => (
               <div
                 key={layer}
                 className={cn(
@@ -50,7 +54,13 @@ export function AppPreview({ variant, labels }: { variant: PreviewVariant; label
         </aside>
 
         <div className="landing-canvas relative min-w-0 flex-1 overflow-hidden p-3 sm:p-5">
-          {variant === "game" ? <GameCanvas /> : variant === "web" ? <WebCanvas /> : <MobileCanvas />}
+          {variant === "game" ? (
+            <GameCanvas />
+          ) : variant === "web" ? (
+            <WebCanvas labels={labels} />
+          ) : (
+            <MobileCanvas />
+          )}
           <div className="absolute bottom-2 left-2 flex items-center gap-1">
             <span className="border border-border bg-popover/90 px-1 py-0.5 text-[7px] text-muted-foreground">72%</span>
             <span className="border border-border bg-popover/90 px-1 py-0.5 text-[7px] text-muted-foreground">1920 × 1080</span>
@@ -151,7 +161,7 @@ function GameCanvas() {
   );
 }
 
-function WebCanvas() {
+function WebCanvas({ labels }: { labels: PreviewLabels }) {
   return (
     <div className="mx-auto w-full max-w-[560px] overflow-hidden border border-border bg-[#0b0d12]">
       <div className="flex items-center justify-between border-b border-border px-3 py-2">
@@ -160,22 +170,20 @@ function WebCanvas() {
           <span className="text-[7px] font-semibold">Eligma</span>
         </div>
         <div className="flex gap-2 text-[6px] text-muted-foreground">
-          <span>Produto</span>
-          <span>Templates</span>
-          <span>Docs</span>
-          <span className="bg-[#3b82f6] px-1.5 py-0.5 text-white">Baixar</span>
+          {labels.webNav.slice(0, 3).map((item) => (
+            <span key={item}>{item}</span>
+          ))}
+          <span className="bg-[#3b82f6] px-1.5 py-0.5 text-white">{labels.webNav[3]}</span>
         </div>
       </div>
       <div className="grid grid-cols-[1.1fr_0.9fr] gap-3 px-3 py-4">
         <div>
-          <span className="text-[5px] font-semibold tracking-[0.2em] text-[#60a5fa]">EDITOR DE INTERFACES</span>
-          <p className="mt-1 text-[14px] font-bold leading-tight text-white">Desenhe a interface. Exporte para o jogo.</p>
-          <p className="mt-1 text-[6px] leading-relaxed text-muted-foreground">
-            Frames, auto-layout, componentes e tokens em um editor offline.
-          </p>
+          <span className="text-[5px] font-semibold uppercase tracking-[0.2em] text-[#60a5fa]">{labels.web}</span>
+          <p className="mt-1 text-[14px] font-bold leading-tight text-white">{labels.webTitle}</p>
+          <p className="mt-1 text-[6px] leading-relaxed text-muted-foreground">{labels.webSubtitle}</p>
           <div className="mt-2 flex gap-1">
-            <span className="bg-[#3b82f6] px-2 py-1 text-[6px] font-medium text-white">Baixar grátis</span>
-            <span className="border border-border px-2 py-1 text-[6px]">Ver templates</span>
+            <span className="bg-[#3b82f6] px-2 py-1 text-[6px] font-medium text-white">{labels.webCta}</span>
+            <span className="border border-border px-2 py-1 text-[6px]">{labels.webSecondary}</span>
           </div>
         </div>
         <div className="border border-border bg-[#12151c] p-1.5">
